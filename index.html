@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Raja Sikandar Shahid — Copywriter</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#080808;--white:#f4f1ea;--accent:#c9f047;--card:#111111;
+  --border:#222;--muted:#666;--light:#aaa;
+  --blue:#1877f2;--green:#1a3a00;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--white);font-family:'DM Sans',sans-serif;font-weight:300;line-height:1.7;overflow-x:hidden;}
+
+/* HERO */
+header{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:70px 9vw;position:relative;overflow:hidden;border-bottom:1px solid var(--border);}
+header::after{content:'';position:absolute;bottom:-1px;left:0;width:100%;height:3px;background:linear-gradient(90deg,var(--accent),transparent);}
+.glow{position:absolute;top:-100px;right:-100px;width:500px;height:500px;background:radial-gradient(circle,rgba(201,240,71,.1) 0%,transparent 65%);pointer-events:none;}
+.hero-tag{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:24px;opacity:0;animation:up .7s .1s ease forwards;}
+h1.hero-name{font-family:'Playfair Display',serif;font-size:clamp(3.8rem,9.5vw,9rem);font-weight:900;line-height:.95;letter-spacing:-.025em;opacity:0;animation:up .7s .3s ease forwards;}
+h1.hero-name em{font-style:italic;color:var(--accent);}
+.hero-desc{margin-top:28px;max-width:500px;font-size:1rem;color:var(--light);opacity:0;animation:up .7s .5s ease forwards;}
+.hero-pills{margin-top:36px;display:flex;flex-wrap:wrap;gap:10px;opacity:0;animation:up .7s .7s ease forwards;}
+.pill{padding:6px 16px;border:1px solid var(--border);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);}
+.pill.active{border-color:var(--accent);color:var(--accent);}
+
+/* NAV DOTS */
+.nav-dots{position:fixed;right:28px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:100;}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--border);transition:.3s;}
+.dot.active,.dot:hover{background:var(--accent);}
+
+/* NICHE DIVIDER */
+.niche-divider{padding:48px 9vw 0;display:flex;align-items:center;gap:20px;}
+.niche-line{flex:1;height:1px;background:var(--border);}
+.niche-label{font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--accent);white-space:nowrap;}
+
+/* SECTION */
+.sec-header{padding:32px 9vw 0;display:flex;align-items:baseline;gap:16px;}
+.sec-num{font-family:'Playfair Display',serif;font-size:4rem;font-weight:700;color:var(--border);line-height:1;flex-shrink:0;}
+.sec-title{font-family:'Playfair Display',serif;font-size:clamp(1.5rem,2.8vw,2.2rem);font-weight:700;}
+.sec-title span{color:var(--accent);}
+
+/* CARD */
+.card-wrap{padding:16px 9vw 0;}
+.card{background:var(--card);border:1px solid var(--border);transition:border-color .3s,transform .3s;}
+.card:hover{border-color:var(--accent);transform:translateY(-2px);}
+.card-top{padding:14px 24px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;}
+.card-top-label{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);}
+.card-top-brand{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);}
+.card-body{padding:28px 24px;}
+
+/* ─── FACEBOOK AD ─── */
+.fb-wrap{max-width:460px;background:#fff;color:#1c1e21;border-radius:6px;overflow:hidden;font-family:'DM Sans',sans-serif;}
+.fb-top-bar{padding:12px 14px;display:flex;gap:10px;align-items:center;}
+.fb-avi{width:38px;height:38px;background:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:#000;flex-shrink:0;}
+.fb-page{font-weight:600;font-size:13px;color:#1c1e21;}
+.fb-spon{font-size:11px;color:#65676b;}
+.fb-text{padding:0 14px 12px;font-size:13px;line-height:1.6;color:#1c1e21;}
+.fb-img-area{background:linear-gradient(135deg,#071a00,#162e00);padding:32px 20px;text-align:center;}
+.fb-img-hl{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:900;color:var(--accent);line-height:1.2;margin-bottom:6px;}
+.fb-img-sub{font-size:.82rem;color:#bbb;}
+.fb-cta-row{padding:10px 14px;border-top:1px solid #e4e6eb;display:flex;align-items:center;justify-content:space-between;}
+.fb-link-name{font-weight:600;font-size:13px;color:#1c1e21;}
+.fb-link-url{font-size:11px;color:#65676b;}
+.fb-btn-cta{background:#e4e6eb;border:none;padding:6px 16px;font-weight:600;font-size:13px;color:#1c1e21;border-radius:4px;cursor:pointer;}
+
+/* ─── EMAIL ─── */
+.email-wrap{max-width:520px;background:#fff;color:#222;border-radius:4px;overflow:hidden;}
+.email-meta{background:#f5f5f5;padding:10px 18px;font-size:11px;color:#555;border-bottom:1px solid #ddd;}
+.email-meta strong{color:#222;}
+.email-banner{padding:28px 24px;text-align:center;}
+.email-logo{font-family:'Playfair Display',serif;font-weight:900;font-size:1.1rem;letter-spacing:.18em;text-transform:uppercase;}
+.email-body{padding:20px 24px;font-size:13px;line-height:1.8;color:#333;}
+.email-body h2{font-family:'Playfair Display',serif;font-size:1.35rem;color:#111;margin-bottom:14px;line-height:1.3;}
+.email-body p{margin-bottom:12px;}
+.email-cta-btn{display:block;text-align:center;padding:13px 24px;font-weight:700;font-size:13px;letter-spacing:.05em;margin:20px 0;text-decoration:none;}
+.email-ps{font-size:11px;color:#888;border-top:1px solid #eee;padding-top:14px;margin-top:4px;}
+
+/* FITNESS email colors */
+.fit-banner{background:linear-gradient(135deg,#071a00,#142e00);}
+.fit-logo{color:var(--accent);}
+.fit-btn{background:#c9f047;color:#000;}
+
+/* TECH email colors */
+.tech-banner{background:linear-gradient(135deg,#00081a,#001035);}
+.tech-logo{color:#60a5fa;}
+.tech-btn{background:#3b82f6;color:#fff;}
+
+/* ─── LANDING PAGE ─── */
+.lp-wrap{border-radius:4px;overflow:hidden;}
+.lp-inner{padding:52px 32px;text-align:center;position:relative;}
+.lp-bar{position:absolute;top:0;left:50%;transform:translateX(-50%);width:60px;height:3px;}
+.lp-eye{font-size:9px;letter-spacing:.25em;text-transform:uppercase;margin-bottom:18px;}
+.lp-h1{font-family:'Playfair Display',serif;font-size:clamp(1.9rem,3.8vw,2.9rem);font-weight:900;line-height:1.1;margin-bottom:18px;}
+.lp-h1 em{font-style:italic;}
+.lp-sub{font-size:.92rem;max-width:460px;margin:0 auto 28px;line-height:1.75;}
+.lp-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+.btn-primary{padding:13px 28px;font-weight:600;font-size:13px;border:none;cursor:pointer;letter-spacing:.05em;text-transform:uppercase;}
+.btn-secondary{padding:13px 28px;font-size:13px;background:transparent;border:1px solid #444;cursor:pointer;color:var(--white);}
+.lp-proof{margin-top:22px;font-size:11px;color:var(--muted);}
+
+/* FITNESS lp */
+.fit-lp{background:linear-gradient(155deg,#040e00,#0d2200);}
+.fit-lp .lp-bar{background:var(--accent);}
+.fit-lp .lp-eye{color:var(--accent);}
+.fit-lp .lp-h1{color:var(--white);}
+.fit-lp .lp-h1 em{color:var(--accent);}
+.fit-lp .lp-sub{color:#aaa;}
+.fit-lp .btn-primary{background:var(--accent);color:#000;}
+.fit-lp .lp-proof span{color:var(--accent);}
+
+/* TECH lp */
+.tech-lp{background:linear-gradient(155deg,#00030f,#000c2a);}
+.tech-lp .lp-bar{background:#60a5fa;}
+.tech-lp .lp-eye{color:#60a5fa;}
+.tech-lp .lp-h1{color:var(--white);}
+.tech-lp .lp-h1 em{color:#60a5fa;}
+.tech-lp .lp-sub{color:#aaa;}
+.tech-lp .btn-primary{background:#3b82f6;color:#fff;}
+.tech-lp .lp-proof span{color:#60a5fa;}
+
+/* ─── PRODUCT DESCRIPTION ─── */
+.prod-wrap{display:grid;grid-template-columns:1fr 1.4fr;background:#fff;border-radius:4px;overflow:hidden;}
+@media(max-width:560px){.prod-wrap{grid-template-columns:1fr;}}
+.prod-img-side{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:36px 20px;min-height:240px;}
+.prod-badge{width:110px;height:110px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:900;font-size:.8rem;text-align:center;line-height:1.3;}
+.prod-img-tag{margin-top:12px;font-size:10px;letter-spacing:.15em;text-transform:uppercase;}
+.prod-info-side{padding:26px 24px;background:#fff;}
+.prod-name{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:900;color:#111;margin-bottom:2px;}
+.prod-tagline{font-size:10px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px;}
+.prod-price{font-size:1.5rem;font-weight:700;color:#111;margin-bottom:12px;}
+.prod-price s{font-size:.85rem;font-weight:400;color:#999;margin-left:6px;}
+.prod-desc-txt{font-size:12px;color:#444;line-height:1.7;margin-bottom:14px;}
+.prod-list{list-style:none;margin-bottom:18px;}
+.prod-list li{font-size:11px;color:#333;padding:3px 0;}
+.prod-list li::before{content:'✓ ';font-weight:700;}
+.add-btn{width:100%;padding:12px;font-weight:700;font-size:12px;border:none;cursor:pointer;letter-spacing:.1em;text-transform:uppercase;}
+
+/* FIT prod */
+.fit-prod-img{background:linear-gradient(155deg,#071a00,rgba(201,240,71,.1));}
+.fit-badge{background:var(--accent);color:#000;}
+.fit-img-tag{color:var(--accent);}
+.fit-prod-tag{color:#5a8500;}
+.fit-prod-list::before{color:#5a8500;}
+.fit-add-btn{background:#111;color:var(--accent);}
+
+/* TECH prod */
+.tech-prod-img{background:linear-gradient(155deg,#00030f,rgba(96,165,250,.08));}
+.tech-badge{background:#3b82f6;color:#fff;}
+.tech-img-tag{color:#3b82f6;}
+.tech-prod-tag{color:#2563eb;}
+.tech-add-btn{background:#1d4ed8;color:#fff;}
+
+/* FOOTER */
+footer{padding:56px 9vw;border-top:1px solid var(--border);text-align:center;}
+.footer-name{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;margin-bottom:10px;}
+.footer-note{font-size:11px;color:var(--muted);}
+.footer-note em{color:var(--accent);font-style:normal;}
+
+/* BOTTOM SPACER */
+.end-space{height:60px;}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease;}
+.reveal.on{opacity:1;transform:translateY(0);}
+
+/* ANIMATIONS */
+@keyframes up{from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:translateY(0);}}
+</style>
+</head>
+<body>
+
+<!-- NAV DOTS -->
+<nav class="nav-dots" aria-hidden="true">
+  <a class="dot active" href="#hero"></a>
+  <a class="dot" href="#fit1"></a>
+  <a class="dot" href="#fit2"></a>
+  <a class="dot" href="#tech1"></a>
+  <a class="dot" href="#tech2"></a>
+</nav>
+
+<!-- ══ HERO ══ -->
+<header id="hero">
+  <div class="glow"></div>
+  <div class="hero-tag">Copywriter · Fitness &amp; Tech</div>
+  <h1 class="hero-name">Raja<br/>Sikandar<br/><em>Shahid.</em></h1>
+  <p class="hero-desc">Words that sell. Copy engineered for fitness brands and tech companies who want conversions, not compliments.</p>
+  <div class="hero-pills">
+    <span class="pill active">Fitness &amp; Health</span>
+    <span class="pill active">Tech &amp; Apps</span>
+    <span class="pill">Facebook Ads</span>
+    <span class="pill">Email Campaigns</span>
+    <span class="pill">Landing Pages</span>
+    <span class="pill">Product Copy</span>
+  </div>
+</header>
+
+<!-- ════════════════════════════════
+     NICHE 01 — FITNESS & HEALTH
+════════════════════════════════ -->
+<div class="niche-divider reveal">
+  <div class="niche-line"></div>
+  <div class="niche-label">Niche 01 — Fitness &amp; Health</div>
+  <div class="niche-line"></div>
+</div>
+
+<!-- FIT PIECE 1: FACEBOOK AD -->
+<div class="sec-header reveal" id="fit1">
+  <div class="sec-num">01</div>
+  <div class="sec-title">Facebook / <span>Instagram Ad</span></div>
+</div>
+<div class="card-wrap reveal">
+  <div class="card">
+    <div class="card-top">
+      <span class="card-top-label">Social Ad · Spec Work</span>
+      <span class="card-top-brand">PeakForm Supplements</span>
+    </div>
+    <div class="card-body">
+      <div class="fb-wrap">
+        <div class="fb-top-bar">
+          <div class="fb-avi">PF</div>
+          <div>
+            <div class="fb-page">PeakForm Supplements</div>
+            <div class="fb-spon">Sponsored · 🌍</div>
+          </div>
+        </div>
+        <div class="fb-text">
+          You've been showing up every single day.<br/>
+          The 5am alarms. The sore muscles. The skipped weekends.<br/><br/>
+          <strong>Your protein hasn't been keeping up with you. PeakForm has.</strong><br/><br/>
+          30g of clean whey. Zero fillers. Tastes like it should be illegal. 💪
+        </div>
+        <div class="fb-img-area">
+          <div class="fb-img-hl">Built For People<br/>Who Don't Make Excuses.</div>
+          <div class="fb-img-sub">PeakForm Whey — 30g per scoop. Nothing to hide.</div>
+        </div>
+        <div class="fb-cta-row">
+          <div>
+            <div class="fb-link-name">PeakForm Whey — 30% Off Today Only</div>
+            <div class="fb-link-url">peakformsupplements.com</div>
+          </div>
+          <button class="fb-btn-cta">Shop Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FIT PIECE 2: EMAIL -->
+<div class="sec-header reveal" id="fit2">
+  <div class="sec-num">02</div>
+  <div class="sec-title">Email <span>Campaign</span></div>
+</div>
+<div class="card-wrap reveal">
+  <div class="card">
+    <div class="card-top">
+      <span class="card-top-label">Re-engagement Email · Spec Work</span>
+      <span class="card-top-brand">IronPath Fitness App</span>
+    </div>
+    <div class="card-body">
+      <div class="email-wrap">
+        <div class="email-meta">
+          <strong>Subject:</strong> We noticed you've been quiet. Here's why that changes today. 🔥<br/>
+          <strong>From:</strong> Coach Tariq @ IronPath &lt;coach@ironpathapp.com&gt;
+        </div>
+        <div class="email-banner fit-banner">
+          <div class="email-logo fit-logo">IronPath</div>
+        </div>
+        <div class="email-body">
+          <h2>The gap between who you are and who you want to be? It's smaller than you think.</h2>
+          <p>Hey [First Name],</p>
+          <p>We saw you haven't logged a workout in 14 days. We're not judging — life gets loud. But here's what we know: you didn't download IronPath because you wanted to stay the same.</p>
+          <p>You came here to change something.</p>
+          <p>So we rebuilt your program. Fresh start. Zero guilt. Just a 20-minute session waiting for you — designed for exactly where you are right now, not where you think you should be.</p>
+          <p><strong>Today only, your Premium plan is unlocked for free. No credit card. No catch.</strong></p>
+          <a class="email-cta-btn fit-btn" href="#">→ Start Your Comeback Workout</a>
+          <p>Your body hasn't forgotten how good this feels. It just needs a reminder.</p>
+          <p>— Coach Tariq &amp; the IronPath team</p>
+          <p class="email-ps">P.S. This free access expires in 48 hours. After that, it's back to the standard trial. Don't let another two weeks slip by.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     NICHE 02 — TECH & APPS
+════════════════════════════════ -->
+<div class="niche-divider reveal" style="margin-top:48px;">
+  <div class="niche-line"></div>
+  <div class="niche-label">Niche 02 — Tech &amp; Apps</div>
+  <div class="niche-line"></div>
+</div>
+
+<!-- TECH PIECE 1: LANDING PAGE -->
+<div class="sec-header reveal" id="tech1">
+  <div class="sec-num">03</div>
+  <div class="sec-title">Landing Page <span>Headline</span></div>
+</div>
+<div class="card-wrap reveal">
+  <div class="card">
+    <div class="card-top">
+      <span class="card-top-label">SaaS Landing Page · Spec Work</span>
+      <span class="card-top-brand">Flowmind AI — Productivity App</span>
+    </div>
+    <div class="card-body">
+      <div class="lp-wrap">
+        <div class="lp-inner tech-lp">
+          <div class="lp-bar"></div>
+          <div class="lp-eye">Flowmind AI · Work Smarter</div>
+          <div class="lp-h1">
+            Your Brain Has<br/>
+            <em>Better Things To Do</em><br/>
+            Than Manage Tasks.
+          </div>
+          <p class="lp-sub">
+            Flowmind learns how you work, eliminates the busywork, and surfaces exactly what needs your attention — before you even think to ask. This is what focus feels like.
+          </p>
+          <div class="lp-btns">
+            <button class="btn-primary tech-lp">Try Free For 14 Days</button>
+            <button class="btn-secondary">See How It Works →</button>
+          </div>
+          <p class="lp-proof"><span style="color:#60a5fa;">12,000+</span> teams · <span style="color:#60a5fa;">4.8★</span> on Product Hunt · No credit card needed</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TECH PIECE 2: PRODUCT DESCRIPTION -->
+<div class="sec-header reveal" id="tech2">
+  <div class="sec-num">04</div>
+  <div class="sec-title">Product <span>Description</span></div>
+</div>
+<div class="card-wrap reveal">
+  <div class="card">
+    <div class="card-top">
+      <span class="card-top-label">SaaS Product Page · Spec Work</span>
+      <span class="card-top-brand">NovaDash — Analytics Platform</span>
+    </div>
+    <div class="card-body">
+      <div class="prod-wrap">
+        <div class="prod-img-side tech-prod-img">
+          <div class="prod-badge tech-badge">NOVA<br/>DASH<br/>PRO</div>
+          <div class="prod-img-tag tech-img-tag">Analytics Platform</div>
+        </div>
+        <div class="prod-info-side">
+          <div class="prod-name">NovaDash Pro</div>
+          <div class="prod-tagline tech-prod-tag">See Everything. Decide Faster.</div>
+          <div class="prod-price">$49<small>/mo</small> <s>$89/mo</s></div>
+          <p class="prod-desc-txt">
+            Most dashboards show you what happened. NovaDash tells you what to do about it. Plug in your data sources in minutes, get AI-powered insights in seconds, and stop drowning in spreadsheets that never tell the full story.
+          </p>
+          <ul class="prod-list">
+            <li>Connects to 60+ data sources instantly</li>
+            <li>AI anomaly alerts before problems escalate</li>
+            <li>Custom dashboards in drag-and-drop — no code</li>
+            <li>Real-time team collaboration built in</li>
+            <li>SOC 2 certified. Your data stays yours.</li>
+          </ul>
+          <button class="add-btn tech-add-btn">Start Free Trial — No Card Required</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="reveal">
+  <div class="footer-name">Raja Sikandar Shahid</div>
+  <p class="footer-note" style="margin-top:8px;">Copywriter · Fitness &amp; Health · Tech &amp; Apps</p>
+  <p class="footer-note" style="margin-top:6px;">All samples are <em>spec work</em> created to demonstrate copywriting ability · 2026</p>
+</footer>
+
+<div class="end-space"></div>
+
+<script>
+const reveals = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);} });
+},{threshold:0.08});
+reveals.forEach(r=>io.observe(r));
+
+// nav dots active state
+const sections = ['hero','fit1','fit2','tech1','tech2'];
+const dots = document.querySelectorAll('.dot');
+window.addEventListener('scroll',()=>{
+  let cur=0;
+  sections.forEach((id,i)=>{
+    const el=document.getElementById(id);
+    if(el&&el.getBoundingClientRect().top<window.innerHeight*0.5) cur=i;
+  });
+  dots.forEach((d,i)=>d.classList.toggle('active',i===cur));
+});
+</script>
+</body>
+</html>
